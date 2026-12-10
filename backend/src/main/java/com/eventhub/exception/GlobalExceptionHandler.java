@@ -24,7 +24,8 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleValidation(BindException ex) {
         Map<String, String> errors = new LinkedHashMap<>();
         for (FieldError fe : ex.getBindingResult().getFieldErrors()) {
-            errors.putIfAbsent(fe.getField(), fe.getDefaultMessage());
+            String message = fe.isBindingFailure() ? "Invalid value" : fe.getDefaultMessage();
+            errors.putIfAbsent(fe.getField(), message);
         }
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ErrorResponse.of(400, "Validation failed", errors));
@@ -69,6 +70,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<ErrorResponse> handleUploadTooLarge(MaxUploadSizeExceededException ex) {
         return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
-                .body(ErrorResponse.of(413, "Uploaded file is too large (max 5MB)"));
+                .body(ErrorResponse.of(413, "Uploaded file is too large (max 5MB per image)"));
     }
 }
