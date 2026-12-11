@@ -60,6 +60,16 @@ export default function EventCard({ event }) {
           >
             Registration setup
           </Link>
+          {event.status !== "DRAFT" && (
+            <a
+              href={`/event/${event.slug}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              View public page
+            </a>
+          )}
         </div>
       </div>
     </article>

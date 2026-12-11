@@ -5,6 +5,7 @@ import CreateEventPage from "./pages/CreateEventPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import LandingPageBuilderPage from "./pages/LandingPageBuilderPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import PublicEventPage from "./pages/PublicEventPage.jsx";
 import RegistrationSetupPage from "./pages/RegistrationSetupPage.jsx";
 import SignupPage from "./pages/SignupPage.jsx";
 
@@ -12,6 +13,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+      {/* Public: no login needed */}
+      <Route path="/event/:slug" element={<PublicEventPage />} />
 
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<LoginPage />} />

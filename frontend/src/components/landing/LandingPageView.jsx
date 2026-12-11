@@ -283,9 +283,16 @@ const RENDERERS = {
 
 /**
  * Renders a landing page from { event, config }.
- * Used by the builder's live preview (mode="preview") and, in Step 5, by the public page (mode="public").
+ * Used by the builder's live preview (mode="preview") and by the public page (mode="public").
+ * registrationSlot: optional content (the registration form) rendered after the sections.
  */
-export default function LandingPageView({ event, config, mode = "public", onRegisterClick }) {
+export default function LandingPageView({
+  event,
+  config,
+  mode = "public",
+  onRegisterClick,
+  registrationSlot = null,
+}) {
   const theme = { ...DEFAULT_THEME, ...(config.theme || {}) };
   const primary = theme.primaryColor;
   const onPrimary = readableTextOn(primary);
@@ -384,6 +391,12 @@ export default function LandingPageView({ event, config, mode = "public", onRegi
           );
         })}
       </main>
+
+      {registrationSlot && (
+        <section id="register" className="px-6 py-14">
+          <div className="mx-auto max-w-2xl">{registrationSlot}</div>
+        </section>
+      )}
 
       <footer className="px-6 py-14 text-center" style={{ backgroundColor: primary, color: onPrimary }}>
         <p className="text-xl font-bold">Join us at {event.title}</p>
