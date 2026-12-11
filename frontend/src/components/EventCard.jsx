@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { assetUrl } from "../api/axios.js";
 import { formatDateTime } from "../utils/format.js";
 import StatusBadge from "./StatusBadge.jsx";
@@ -45,6 +46,15 @@ export default function EventCard({ event }) {
             <dd className="truncate">{event.venue}</dd>
           </div>
         </dl>
+
+        <div className="mt-5 flex gap-2">
+          <Link
+            to={`/events/${event.id}/page`}
+            className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          >
+            Customize page
+          </Link>
+        </div>
       </div>
     </article>
   );
