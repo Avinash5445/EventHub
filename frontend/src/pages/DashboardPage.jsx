@@ -99,12 +99,13 @@ export default function DashboardPage() {
         !error && (
           <>
             {stats && (
-              <section className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+              <section className="grid grid-cols-2 gap-4 lg:grid-cols-6">
                 <StatCard label="Total events" value={stats.totalEvents} tone="indigo" />
                 <StatCard label="Upcoming" value={stats.upcomingEvents} tone="amber" />
                 <StatCard label="Published" value={stats.publishedEvents} tone="green" />
                 <StatCard label="Drafts" value={stats.draftEvents} tone="slate" />
                 <StatCard label="Closed" value={stats.closedEvents} tone="red" />
+                <StatCard label="Registrations" value={stats.totalRegistrations} tone="indigo" />
               </section>
             )}
 

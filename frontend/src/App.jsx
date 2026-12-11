@@ -3,6 +3,7 @@ import AppLayout from "./components/AppLayout.jsx";
 import { GuestRoute, ProtectedRoute } from "./components/RouteGuards.jsx";
 import CreateEventPage from "./pages/CreateEventPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
+import EventManagePage from "./pages/EventManagePage.jsx";
 import LandingPageBuilderPage from "./pages/LandingPageBuilderPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import PublicEventPage from "./pages/PublicEventPage.jsx";
@@ -26,6 +27,7 @@ export default function App() {
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/events/new" element={<CreateEventPage />} />
+          <Route path="/events/:eventId" element={<EventManagePage />} />
           <Route path="/events/:eventId/page" element={<LandingPageBuilderPage />} />
           <Route path="/events/:eventId/registration" element={<RegistrationSetupPage />} />
         </Route>

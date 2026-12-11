@@ -49,8 +49,14 @@ export default function EventCard({ event }) {
 
         <div className="mt-5 flex flex-wrap gap-2">
           <Link
-            to={`/events/${event.id}/page`}
+            to={`/events/${event.id}`}
             className="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          >
+            Manage
+          </Link>
+          <Link
+            to={`/events/${event.id}/page`}
+            className="rounded-lg border border-indigo-300 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
           >
             Customize page
           </Link>
