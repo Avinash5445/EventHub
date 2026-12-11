@@ -64,6 +64,18 @@ public class LandingPageService {
         return new LandingPageResponse(event.getId(), EventResponse.from(event), config, updatedAt);
     }
 
+    /**
+     * The saved landing page for an event, or the starter page if none was saved yet.
+     * No ownership check: callers (the public page service) must already have decided
+     * that this event may be shown.
+     */
+    @Transactional(readOnly = true)
+    public LandingPageConfig resolveConfig(Event event) {
+        return landingPageRepository.findForEvent(event.getId())
+                .map(page -> parse(page.getConfigJson()))
+                .orElseGet(() -> defaultConfig(event));
+    }
+
     @Transactional
     public LandingPageResponse save(Long eventId, LandingPageConfig config) {
         Event event = eventService.findOwnedEvent(eventId);

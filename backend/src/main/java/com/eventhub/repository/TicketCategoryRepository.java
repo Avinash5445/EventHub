@@ -2,6 +2,7 @@ package com.eventhub.repository;
 
 import com.eventhub.entity.TicketCategory;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -30,4 +31,14 @@ public interface TicketCategoryRepository extends JpaRepository<TicketCategory, 
     long countByNameInEventExcluding(@Param("eventId") Long eventId,
                                      @Param("name") String name,
                                      @Param("excludeId") Long excludeId);
+
+    /**
+     * Atomically takes one seat if (and only if) one is left. Returns 1 on success and 0 when
+     * the category is full. A single conditional UPDATE is race-free: concurrent bookings are
+     * serialized by the database row lock, so capacity can never be exceeded.
+     */
+    @Modifying(flushAutomatically = true)
+    @Query("update TicketCategory t set t.registeredCount = t.registeredCount + 1 "
+            + "where t.id = :id and t.registeredCount < t.capacity")
+    int reserveSeat(@Param("id") Long id);
 }

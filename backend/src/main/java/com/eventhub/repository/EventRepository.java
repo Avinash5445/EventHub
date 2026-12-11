@@ -21,6 +21,9 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     @Query("select e from Event e where e.id = :id and e.organization.id = :orgId")
     Optional<Event> findOwned(@Param("id") Long id, @Param("orgId") Long orgId);
 
+    // Public lookup used by the visitor-facing page; callers must filter by status.
+    Optional<Event> findBySlug(String slug);
+
     boolean existsBySlug(String slug);
 
     @Query("select count(e) from Event e where e.organization.id = :orgId")

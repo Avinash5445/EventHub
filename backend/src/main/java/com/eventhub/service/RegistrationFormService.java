@@ -51,6 +51,17 @@ public class RegistrationFormService {
         return new RegistrationFormResponse(event.getId(), new RegistrationFormConfig(List.of()), null);
     }
 
+    /**
+     * The saved form definition for an event (empty if none). No ownership check: used by the
+     * public registration flow, which has already verified the event is visible.
+     */
+    @Transactional(readOnly = true)
+    public RegistrationFormConfig resolveConfig(Event event) {
+        return registrationFormRepository.findForEvent(event.getId())
+                .map(form -> parse(form.getConfigJson()))
+                .orElseGet(() -> new RegistrationFormConfig(List.of()));
+    }
+
     @Transactional
     public RegistrationFormResponse save(Long eventId, RegistrationFormConfig config) {
         Event event = eventService.findOwnedEvent(eventId);

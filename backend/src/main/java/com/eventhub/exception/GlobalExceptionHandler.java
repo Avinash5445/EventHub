@@ -1,6 +1,7 @@
 package com.eventhub.exception;
 
 import com.eventhub.dto.ErrorResponse;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -32,11 +33,26 @@ public class GlobalExceptionHandler {
                 .body(ErrorResponse.of(400, "Validation failed", errors));
     }
 
+    // Per-field errors raised by services (e.g. the public registration form).
+    @ExceptionHandler(FieldValidationException.class)
+    public ResponseEntity<ErrorResponse> handleFieldValidation(FieldValidationException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ErrorResponse.of(400, ex.getMessage(), ex.getErrors()));
+    }
+
     // Malformed JSON, unknown enum values (e.g. an invalid section type), wrong data types.
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ErrorResponse.of(400, "Malformed or invalid request body"));
+    }
+
+    // Database uniqueness safety net (e.g. two identical registrations racing each other).
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(DataIntegrityViolationException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ErrorResponse.of(409,
+                        "This request conflicts with an existing record (for example, the same email is already registered)."));
     }
 
     @ExceptionHandler(BadRequestException.class)
