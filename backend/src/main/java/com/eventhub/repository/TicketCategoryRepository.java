@@ -41,4 +41,8 @@ public interface TicketCategoryRepository extends JpaRepository<TicketCategory, 
     @Query("update TicketCategory t set t.registeredCount = t.registeredCount + 1 "
             + "where t.id = :id and t.registeredCount < t.capacity")
     int reserveSeat(@Param("id") Long id);
+
+    @Modifying(flushAutomatically = true)
+    @Query("delete from TicketCategory t where t.event.id = :eventId")
+    int deleteForEvent(@Param("eventId") Long eventId);
 }

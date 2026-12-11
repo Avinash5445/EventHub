@@ -5,6 +5,7 @@ public record DashboardStatsResponse(
         long draftEvents,
         long publishedEvents,
         long closedEvents,
-        long upcomingEvents
+        long upcomingEvents,
+        long totalRegistrations
 ) {
 }

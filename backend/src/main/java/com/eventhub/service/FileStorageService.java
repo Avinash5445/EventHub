@@ -13,8 +13,10 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.UUID;
+import java.util.stream.Stream;
 
 @Service
 public class FileStorageService {
@@ -93,6 +95,28 @@ public class FileStorageService {
             Files.deleteIfExists(target);
         } catch (IOException e) {
             log.warn("Could not delete file {}", target, e);
+        }
+    }
+
+    /**
+     * Recursively deletes a sub-folder of the upload root (e.g. "event-pages/12").
+     * Never deletes the root itself or anything outside it.
+     */
+    public void deleteDirectoryQuietly(String relativeDirectory) {
+        Path target = root.resolve(relativeDirectory).normalize();
+        if (!target.startsWith(root) || target.equals(root) || !Files.isDirectory(target)) {
+            return;
+        }
+        try (Stream<Path> paths = Files.walk(target)) {
+            paths.sorted(Comparator.reverseOrder()).forEach(path -> {
+                try {
+                    Files.deleteIfExists(path);
+                } catch (IOException e) {
+                    log.warn("Could not delete {}", path, e);
+                }
+            });
+        } catch (IOException e) {
+            log.warn("Could not delete directory {}", target, e);
         }
     }
 

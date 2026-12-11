@@ -99,8 +99,9 @@ public class LandingPageService {
     }
 
     public ImageUploadResponse uploadImage(Long eventId, MultipartFile file) {
-        eventService.findOwnedEvent(eventId);
-        String url = fileStorageService.storeImage(file, "event-pages");
+        Event event = eventService.findOwnedEvent(eventId);
+        // One folder per event, so deleting the event can remove all of its images safely.
+        String url = fileStorageService.storeImage(file, "event-pages/" + event.getId());
         return new ImageUploadResponse(url);
     }
 
