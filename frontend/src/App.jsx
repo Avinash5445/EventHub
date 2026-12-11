@@ -5,6 +5,7 @@ import CreateEventPage from "./pages/CreateEventPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import LandingPageBuilderPage from "./pages/LandingPageBuilderPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
+import RegistrationSetupPage from "./pages/RegistrationSetupPage.jsx";
 import SignupPage from "./pages/SignupPage.jsx";
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/events/new" element={<CreateEventPage />} />
           <Route path="/events/:eventId/page" element={<LandingPageBuilderPage />} />
+          <Route path="/events/:eventId/registration" element={<RegistrationSetupPage />} />
         </Route>
       </Route>
 
